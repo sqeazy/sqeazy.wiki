@@ -1,5 +1,5 @@
 
-[[WikiHowto]](How to use the wiki)
+(How to use the wiki)[WikiHowto]
 
 [[installing]]
 
