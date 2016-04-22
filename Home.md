@@ -1,5 +1,5 @@
 
-[TOC]
+[installing]
 
 
 # Welcome
