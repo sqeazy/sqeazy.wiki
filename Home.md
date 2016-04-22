@@ -1,5 +1,5 @@
 
-[installing]
+[[installing]]
 
 
 # Welcome
