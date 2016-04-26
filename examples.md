@@ -8,7 +8,7 @@ encode a sample stack:
 
 
 
-deencode it again:
+decode it again:
 
 	sqy dec data.sqy
 	 
