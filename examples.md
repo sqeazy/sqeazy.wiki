@@ -1,10 +1,15 @@
 # Examples
 
-Some exmaples:
+Some examples:
 
-	 sqy enc data.tif
+encode a sample stack:
+
+	sqy enc data.tif
 
 
-	 sqy dec data.tif	
+
+deencode it again:
+
+	sqy dec data.sqy
 	 
 
