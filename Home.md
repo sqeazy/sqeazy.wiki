@@ -1,8 +1,8 @@
 
 
-[[Installing]](installing)
+[Installing](installing)
 
-[[Examples]](examples)
+[Examples](examples)
 
 [How to use the wiki](WikiHowto)
 
