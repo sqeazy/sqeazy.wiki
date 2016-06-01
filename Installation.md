@@ -21,7 +21,7 @@ where the above assumes all required libraries are installed under /usr/local. A
 * lz4
 * boost (> 1.55)
 * hdf5 (>1.8)
-* ffmpeg (>= 2.5.8) with libx256 (>= 1.7)
+* ffmpeg (>= 3.0) with libx256 (>= 1.7)
 
 ```sqy``` - the binary application to use similar to zip/tar/etc. depends on:
 
@@ -29,7 +29,7 @@ where the above assumes all required libraries are installed under /usr/local. A
 * libtiff
 * boost (>= 1.55)
 * hdf5 (>1.8)
-* ffmpeg (>= 2.5.8) with libx256 (>= 1.7)
+* ffmpeg (>= 3.0) with libx256 (>= 1.7)
 
 For further information on building native sqeazy on the supported platforms, see the [FAQ](FAQ.md) or the [cmake documentation](src/cpp/README.md).
 
