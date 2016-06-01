@@ -24,7 +24,7 @@ This assumes that data.tif contains one 3D stack where each frame is saved as it
 $ sqy enc -e ".h5" data.tif
 ```
 
-which will produce data.h5. This produces `data.h5` which will contain a dataset called `hokuspokus`. To change the dataset name to something meaningful like `helloworld`, do
+which will produce data.h5. This produces `data.h5` which will contain a dataset called `sqy_stack`. To change the dataset name to something meaningful like `helloworld`, do
 
 ```
 $ sqy enc -e ".h5" -d "helloworld" data.tif
