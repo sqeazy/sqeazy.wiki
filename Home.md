@@ -1,4 +1,3 @@
-
 # Sqeazy #
 
 **Sqeazy** - Fast and Flexible Volume Compression Library
@@ -11,7 +10,3 @@ The core library is written in C++ with bindings for C, Java (to be implemented)
 1. [Installation](Installation)
 1. [For Developers](ForDevelopers)
 1. [Command Line Examples](CLIExamples)
-
-<!-- [How to use the wiki](WikiHowto) -->
-
-
