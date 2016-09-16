@@ -12,6 +12,7 @@ This document tries to report, what steps were taken to build and bundle the sqe
 
 * Windows :
     - clone static library in <prefix>/lib to libx265.lib if it does not exist already (required for ffmpeg pickup)
+	- my cmake port can also be used for building psteinb/x264
 
 ### X265
 
@@ -25,7 +26,7 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DCMAKE_INSTALL_PREFI
 ### FFMPEG
 
 ```
-./configure --prefix=${HOME}/software/ffmpeg/3.0.2-x264-hevc-static --disable-programs --enable-pic --enable-static --enable-libx264 --enable-libx265 --enable-gpl --extra-ldflags="/home/steinbac/software/x264/master-static/lib/libx264.a /home/steinbac/software/x265/master-static/lib/libx265.a" --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzm
+./configure --prefix=${HOME}/software/ffmpeg/3.0.2-x264-hevc-static --disable-shared --enable-pic --enable-static --enable-libx264 --enable-libx265 --enable-gpl --extra-ldflags="/home/steinbac/software/x264/master-static/lib/libx264.a /home/steinbac/software/x265/master-static/lib/libx265.a" --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzma --disable-indevs --disable-outdevs
 ```
 
 * Windows (64bit, Visual Studio 14 2015):
@@ -51,7 +52,7 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DCMAKE_INSTALL_PREFI
 	- go to ffmpeg source directory
 	- call configure
 	```
-	 ./configure --toolchain=msvc --disable-shared --enable-libx264 --enable-libx265 --enable-pic --enable-gpl --prefix=/c/Users/me/software/ffmpeg/3.0.2-static
+	 ./configure --toolchain=msvc --disable-shared --enable-libx264 --enable-libx265 --enable-pic --enable-gpl --prefix=/c/Users/me/software/ffmpeg/3.0.2-static --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzma --disable-indevs --disable-outdevs
 	 make
 	 make install
 	```
@@ -59,8 +60,10 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DCMAKE_INSTALL_PREFI
 ### HDF5
 
 ```
-cmake -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON ..
+cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON -DHDF5_BUILD_CPP_LIB=ON -DHDF5_BUILD_HL_LIB=ON -DCMAKE_INSTALL_PREFIX=<prefix> ..
 ```
+
+- version 1.10.0 ships a FindHDF5.cmake that has a bug, this needs to be fixed by hand
 
 ### LZ4
 
@@ -72,7 +75,4 @@ cmake -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON ..
 
 * Fedora 23
 * CentOS 7.1
-
-## Build preparations on OSX
-
-## Build preparations on Windows
+* Windows 7 Pro 64bit with Visual Studio 14 2015 and msys2
