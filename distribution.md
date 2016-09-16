@@ -59,11 +59,19 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DCMAKE_INSTALL_PREFI
 	
 ### HDF5
 
+- if using the cmake driven build
+    - command
 ```
 cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON -DHDF5_BUILD_CPP_LIB=ON -DHDF5_BUILD_HL_LIB=ON -DCMAKE_INSTALL_PREFIX=<prefix> ..
 ```
+    - version 1.10.0 ships a FindHDF5.cmake that has a bug, this needs to be fixed by hand
+	
+- if using the autotools/confgigure driven build
+```
 
-- version 1.10.0 ships a FindHDF5.cmake that has a bug, this needs to be fixed by hand
+```
+
+
 
 ### LZ4
 
