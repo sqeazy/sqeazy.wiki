@@ -17,12 +17,14 @@ This document tries to report, what steps were taken to build and bundle the sqe
 ### X265
 
 ```
-cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DCMAKE_INSTALL_PREFIX=... ..
+cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON -DCMAKE_INSTALL_PREFIX=... ..
 ```
 
 * Windows :
     - clone static library in <prefix>/lib to libx265.lib and x2654.lib if either does not exist already (required for ffmpeg pickup)
-
+	- don't forget  the right generator for 32-bit versus 64-bit
+	- use `-DSTATIC_LINK_CRT=ON` as well as the above
+	
 ### FFMPEG
 
 ```
@@ -65,7 +67,16 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DCMAKE_INSTALL_PREFI
 cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON -DHDF5_BUILD_CPP_LIB=ON -DHDF5_BUILD_HL_LIB=ON -DCMAKE_INSTALL_PREFIX=<prefix> ..
 ```
     - version 1.10.0 ships a FindHDF5.cmake that has a bug, this needs to be fixed by hand
-	
+	- on Windows, the top level CMakeLists.txt needs the following lines at around L390:
+	if(NOT ${BUILD_SHARED_LIBS})
+		if(DEFINED MSVC)
+			set(CompilerFlags CMAKE_CXX_FLAGS_RELEASE CMAKE_C_FLAGS_RELEASE)
+			foreach(CompilerFlag ${CompilerFlags})
+				string(REPLACE "/MD" "/MT" ${CompilerFlag} "${${CompilerFlag}}")
+			endforeach()
+		endif()
+	endif()
+
 - if using the autotools/confgigure driven build
 ```
 
