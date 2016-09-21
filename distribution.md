@@ -64,12 +64,29 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DCMAKE_INSTALL_PREFI
 ```
 cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON -DHDF5_BUILD_CPP_LIB=ON -DHDF5_BUILD_HL_LIB=ON -DCMAKE_INSTALL_PREFIX=<prefix> ..
 ```
-    - version 1.10.0 ships a FindHDF5.cmake that has a bug, this needs to be fixed by hand
-	
-- if using the autotools/confgigure driven build
-```
-
-```
+    - version 1.10.0 ships a FindHDF5.cmake that has a bug, this needs to be fixed by hand 
+	```
+	FIND_PATH (HDF5_ROOT_DIR "hdf5-config.cmake"
+    HINTS ${_HDF5_HINTS}
+    PATHS ${_HDF5_PATHS}
+    PATH_SUFFIXES
+        cmake/hdf5
+        lib/cmake/hdf5
+        share/cmake/hdf5
+		)
+	```
+	to something like
+	```
+	FIND_PATH (HDF5_ROOT_DIR "hdf5-config.cmake"
+    HINTS ${_HDF5_HINTS}
+    PATHS ${_HDF5_PATHS}
+    PATH_SUFFIXES
+        cmake/hdf5
+        lib/cmake/hdf5
+        share/cmake/hdf5
+		share/cmake
+	)
+	```
 
 
 
@@ -79,7 +96,30 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CO
 cmake -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON ..
 ```
 
-### Tested on
+## Build 
+
+The following assumes that you installed all dependencies as described above
+
+### using gradle
+
+-  does the setup, build and upload of bundled sqeazy to bintray
+
+```
+gradle upload_bundle -Pboost_path=<boost_static_path>  -Ptiff_path=<tiff_static_path> -Pffmpeg_path=<ffmpeg_static_path> -Plz4_path=<lz4_static_path> -Phdf5_path=<hdf5_static_path> -Pcmake_app_path=<path_to_cmake_if_nonstandard>
+```
+
+-  collects/downloads the binaries of all supported platforms of libsqeazy and builds a jar from them
+
+```
+gradle finish_pie -Pboost_path=<boost_static_path>  -Ptiff_path=<tiff_static_path> -Pffmpeg_path=<ffmpeg_static_path> -Plz4_path=<lz4_static_path> -Phdf5_path=<hdf5_static_path> -Pcmake_app_path=<path_to_cmake_if_nonstandard>
+```
+- uploads fat jar to bintray
+
+```
+gradle bintrayUpload
+```
+
+## Tested on
 
 * Fedora 23
 * CentOS 7.1
