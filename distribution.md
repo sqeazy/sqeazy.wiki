@@ -28,8 +28,10 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON 
 ### FFMPEG
 
 ```
-./configure --prefix=${HOME}/software/ffmpeg/3.0.2-x264-hevc-static --disable-shared --enable-pic --enable-static --enable-libx264 --enable-libx265 --enable-gpl --extra-ldflags="/home/steinbac/software/x264/master-static/lib/libx264.a /home/steinbac/software/x265/master-static/lib/libx265.a" --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzma --disable-indevs --disable-outdevs
+./configure --prefix=${HOME}/software/ffmpeg/3.0.2-x264-hevc-static --disable-shared --enable-pic --enable-static --enable-libx264 --enable-libx265 --enable-gpl --extra-ldflags="/home/steinbac/software/x264/master-static/lib/libx264.a /home/steinbac/software/x265/master-static/lib/libx265.a" --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzma --disable-indevs --disable-outdevs --pkg-config-flags="--static"
 ```
+
+* the above assumes that all external dependencies (libx264 and libx265 are available as static libraries), so we add `--pkg-config-flags="--static"`
 
 * Windows (64bit, Visual Studio 14 2015):
 	- open visual studio x64 command prompt
