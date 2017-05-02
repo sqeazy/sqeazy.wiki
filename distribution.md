@@ -6,17 +6,25 @@ This document tries to report, what steps were taken to build and bundle the sqe
 
 ### X264 
 
+Obtain the source from [here](http://www.videolan.org/developers/x264.html) or directly clone from the official repo:
+
 ```
-./configure --disable-opencl --enable-pic --enable-static --disable-cli --prefix=...
+$ git clone http://git.videolan.org/git/x264.git
+$ cd x264
+$ ./configure --disable-opencl --enable-pic --enable-static --disable-cli --prefix=...
 ```
 
 * Windows :
     - clone static library in <prefix>/lib to libx265.lib if it does not exist already (required for ffmpeg pickup)
-	- my cmake port can also be used for building psteinb/x264
+	- my cmake port can also be used for building [psteinb/x264](https://github.com/psteinb/x264)
 
 ### X265
 
+Obtain the source from [here](https://bitbucket.org/multicoreware/x265/downloads/) or directly clone from the official repo:
+
 ```
+hg clone https://bitbucket.org/multicoreware/x265
+cd x265
 cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON -DCMAKE_INSTALL_PREFIX=... ..
 ```
 
@@ -27,7 +35,11 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON 
 	
 ### FFMPEG
 
+Obtain the source from [here](http://ffmpeg.org/download.html) or directly clone from the official repo:
+
 ```
+git clone git://source.ffmpeg.org/ffmpeg.git
+cd ffmpeg
 ./configure --prefix=${HOME}/software/ffmpeg/3.0.2-x264-hevc-static --disable-shared --enable-pic --enable-static --enable-libx264 --enable-libx265 --enable-gpl --extra-ldflags="/home/steinbac/software/x264/master-static/lib/libx264.a /home/steinbac/software/x265/master-static/lib/libx265.a" --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzma --disable-indevs --disable-outdevs --pkg-config-flags="--static"
 ```
 
@@ -63,6 +75,7 @@ cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON 
 	
 ### HDF5
 
+- obtain the source from [here](https://support.hdfgroup.org/downloads/)
 - if using the cmake driven build
     - command
 ```
@@ -92,6 +105,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CO
 	)
 	```
 	- on Windows, the top level CMakeLists.txt needs the following lines at around L390:
+    ```
 	if(NOT ${BUILD_SHARED_LIBS})
 		if(DEFINED MSVC)
 			set(CompilerFlags CMAKE_CXX_FLAGS_RELEASE CMAKE_C_FLAGS_RELEASE)
@@ -100,11 +114,15 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CO
 			endforeach()
 		endif()
 	endif()
-
+    ```
 
 ### LZ4
 
+Obtain the source from [here](https://github.com/lz4/lz4). Then go to the `contrib/cmake_unofficial/` subfolder and issue:
+
 ```
+mkdir build
+cd build 
 cmake -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON ..
 ```
 
