@@ -1,8 +1,12 @@
 # Binary Distribution
 
-This document tries to report, what steps were taken to build and bundle the sqeazy shared library that is distributed on bintray.
+This document tries to summarize, what steps were taken to build and bundle the sqeazy shared library that is distributed on bintray.
 
 ## Build preparations
+
+### macOS
+
+Xcode doesn't come with OpenMP at the time of writing. The following instructions assume that you installed llvm/clang through homebrew. macports may work as well, but it was not tested.
 
 ### X264 
 
