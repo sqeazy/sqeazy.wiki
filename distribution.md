@@ -162,6 +162,8 @@ gradle bintrayUpload
 
 # Building and Uploading
 
+The documentation below assumes that you have the rights to access the sqeazy bintray account and that `bintray_user` and `bintray_key` are defined by some global mechanism (e.g. `/Users/me/.gradle/gradle.properties`).
+
 ## Windows 7
 
 * make sure that the following packages are available through PATH, LIB and INCLUDE:
@@ -175,8 +177,37 @@ gradle bintrayUpload
 - gradle
 - curl
 
-* invoke 
+* invoke the batch script that contains the locations of all the dependencies on Windows on my build machine (adapt at will).
+
+  ```
+  C:\path\to\sqeazy > call share/windows/7/setup-deployment.bat
+  ```
+  
+  After this script is through, close the shell and reopen it again (no joke).
+
+* call gradle to build the bundle and upload it
+
+  ```
+  C:\path\to\sqeazy > gradle upload_bundle -Pboost_path=C:\Users\steinbac\software\boost\1_59_0_static -Phdf5_path=C:\Users\steinbac\software\hdf5\1.8.17-static
+  ```
+
+## macOS
+
+I assume, that you have all the dependencies installed. In my case, I found ffmpeg to be critical on macOS. Homebrew allowed me to install boost and hdf5 in a static fashion, so there is no need to point gradle/cmake to it. Only ffmpeg required special attention. Call:
 
 ```
-C:\Users\steinbac\development\java-tests>gradle upload_bundle -Pboost_path=C:\Users\steinbac\software\boost\1_59_0_static -Ptiff_path=C:\Users\steinbac\software\tiff\4.0.6 -Pffmpeg_path=C:\Users\steinbac\software\ffmpeg\3.0.2-static -Plz4_path=C:\Users\steinbac\software\lz4\master -Phdf5_path=C:\Users\steinbac\software\hdf5\1.8.17-static -Pcmake_app_path=C:\Users\steinbac\software\cmake\3.5.2\bin\cmake.exe 
+$ gradle -Pcxx_compiler=`which clang++` -Pffmpeg_path=/Users/steinbac/software/ffmpeg/3.0.2-x264-hevc-static-minimal/ upload_bundle
+```
+
+## Linux
+
+I advice you to use the Dockerfiles in [share/docker/trusty](share/docker/trusty) and build the image by doing:
+
+```
+$ cd /path/to/sqeazy
+$ cd share/docker/trusty
+$ make build-static
+$ docker run -e ORG_GRADLE_PROJECT_bintray_user=${MY_BINTRAY_USER} -e ORG_GRADLE_PROJECT_bintray_key=${MY_BINTRAY_KEY} -it --rm -v /path/to/sqeazy/:/sqeazy sqy/trusty/static:latest
+$ cd /sqeazy #now inside the container
+$ gradle upload_bundle
 ```
