@@ -12,12 +12,12 @@ Before you do anything, export the following in your terminal to achieve a cross
 $ export MACOSX_DEPLOYMENT_TARGET=10.9
 ```
 
-### llvm
+At the time of writing, Xcode didn't provide a usable OpenMP implementation. Thus, we had to build llvm manually (the version shipped with homebrew didn't contain position independent code).
 
 Follow the steps indicated [here](https://llvm.org/docs/GettingStarted.html#getting-started-quickly-a-summary), make sure you include the openmp library from llvm, unpack all source code in the relevant subdirectories of the llvm source tree. Let the llvm source tree be located in `src-llvm`, create a build folder next to it and `cd` into it. Then:
 
 ```
-$ cmake -DCMAKE_INSTALL_PREFIX=$PREFIX -DLLVM_ENABLE_PIC=ON -DCMAKE_BUILD_TYPE=Release ../src-llvm/
+$ cmake -DCMAKE_INSTALL_PREFIX=$PREFIX -DLLVM_ENABLE_PIC=ON -DCMAKE_BUILD_TYPE=Release -DLIBOMP_ENABLE_SHARED=OFF ../src-llvm/
 $ make 
 $ make install
 ```
@@ -44,7 +44,7 @@ Obtain the source from [here](https://bitbucket.org/multicoreware/x265/downloads
 ```
 hg clone https://bitbucket.org/multicoreware/x265
 cd x265
-cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON -DCMAKE_INSTALL_PREFIX=$PREFIX ..
+cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON -DCMAKE_INSTALL_PREFIX=$PREFIX ..
 ```
 
 * Windows :
@@ -59,7 +59,7 @@ Obtain the source from [here](http://ffmpeg.org/download.html) or directly clone
 ```
 git clone git://source.ffmpeg.org/ffmpeg.git
 cd ffmpeg
-./configure --prefix=${HOME}/software/ffmpeg/3.0.2-x264-hevc-static --disable-shared --enable-pic --enable-static --enable-libx264 --enable-libx265 --enable-gpl --extra-ldflags="/home/steinbac/software/x264/master-static/lib/libx264.a /home/steinbac/software/x265/master-static/lib/libx265.a" --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzma --disable-indevs --disable-outdevs --pkg-config-flags="--static"
+./configure --pkg-config-flags=--static --extra-ldflags='$X264_PREFIX/lib/libx264.a $X265_PREFIX/lib/libx265.a' --disable-doc --enable-small --disable-shared --disable-encoders --disable-decoders --enable-encoder=libx264,libx264rgb,libx265 --enable-decoder=h264,h264_vda,hevc --enable-pic --enable-static --enable-libx264 --enable-libx265 --enable-gpl  --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzma --disable-indevs --disable-outdevs  --disable-protocols --disable-muxers --disable-demuxers --enable-muxer=h264,hevc --enable-demuxer=h264,hevc --disable-filters --disable-parsers --enable-parser=x264,hevc --prefix=$PREFIX
 ```
 
 * the above assumes that all external dependencies (libx264 and libx265 are available as static libraries), so we add `--pkg-config-flags="--static"`
@@ -95,6 +95,14 @@ cd ffmpeg
 ### HDF5
 
 - obtain the source from [here](https://support.hdfgroup.org/downloads/)
+
+- if using the `configure` based build
+```
+./configure --prefix=$PREFIX --enable-cxx --enable-hl --with-pic --disable-shared 
+make
+make install
+```
+
 - if using the cmake driven build
     - command
 ```
