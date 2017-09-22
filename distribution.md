@@ -6,7 +6,22 @@ This document tries to summarize, what steps were taken to build and bundle the 
 
 ### macOS
 
-Xcode doesn't come with OpenMP at the time of writing. The following instructions assume that you installed llvm/clang through homebrew. macports may work as well, but it was not tested.
+Before you do anything, export the following in your terminal to achieve a cross-OSX/macOS-platform binary:
+
+```
+$ export MACOSX_DEPLOYMENT_TARGET=10.9
+```
+
+### llvm
+
+Follow the steps indicated [here](https://llvm.org/docs/GettingStarted.html#getting-started-quickly-a-summary), make sure you include the openmp library from llvm, unpack all source code in the relevant subdirectories of the llvm source tree. Let the llvm source tree be located in `src-llvm`, create a build folder next to it and `cd` into it. Then:
+
+```
+$ cmake -DCMAKE_INSTALL_PREFIX=$PREFIX -DLLVM_ENABLE_PIC=ON -DCMAKE_BUILD_TYPE=Release ../src-llvm/
+$ make 
+$ make install
+```
+
 
 ### X264 
 
@@ -15,7 +30,7 @@ Obtain the source from [here](http://www.videolan.org/developers/x264.html) or d
 ```
 $ git clone http://git.videolan.org/git/x264.git
 $ cd x264
-$ ./configure --disable-opencl --enable-pic --enable-static --disable-cli --prefix=...
+$ ./configure --disable-opencl --enable-pic --enable-static --disable-cli --prefix=$PREFIX
 ```
 
 * Windows :
@@ -29,7 +44,7 @@ Obtain the source from [here](https://bitbucket.org/multicoreware/x265/downloads
 ```
 hg clone https://bitbucket.org/multicoreware/x265
 cd x265
-cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON -DCMAKE_INSTALL_PREFIX=... ..
+cmake -DENABLE_SHARED=OFF -DENABLE_PIC=ON -DENABLE_CLI=OFF -DSTATIC_LINK_CRT=ON -DCMAKE_INSTALL_PREFIX=$PREFIX ..
 ```
 
 * Windows :
@@ -155,9 +170,19 @@ gradle bintrayUpload
 
 ## Tested on
 
-* Fedora 23
+### Linux 
+
+* Fedora 25
 * CentOS 7.1
-* Windows 7 Pro 64bit with Visual Studio 14 2015 and msys2
+* Ubuntu 14.04, Ubuntu 16.04
+
+### Windows
+
+* Windows 7 Pro 64bit with Visual Studio 15 2017 
+
+### macOS
+
+* 10.12.5, 10.11.*
 
 
 # Building and Uploading
