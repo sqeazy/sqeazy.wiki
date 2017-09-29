@@ -59,6 +59,7 @@ Obtain the source from [here](http://ffmpeg.org/download.html) or directly clone
 ```
 git clone git://source.ffmpeg.org/ffmpeg.git
 cd ffmpeg
+git checkout n3.0.9
 ./configure --pkg-config-flags=--static --extra-ldflags='$X264_PREFIX/lib/libx264.a $X265_PREFIX/lib/libx265.a' --disable-doc --enable-small --disable-shared --disable-encoders --disable-decoders --enable-encoder=libx264,libx264rgb,libx265 --enable-decoder=h264,h264_vda,hevc --enable-pic --enable-static --enable-libx264 --enable-libx265 --enable-gpl  --disable-sdl --disable-libxcb --disable-zlib --disable-bzlib --disable-xlib --disable-lzma --disable-indevs --disable-outdevs  --disable-protocols --disable-muxers --disable-demuxers --enable-muxer=h264,hevc --enable-demuxer=h264,hevc --disable-filters --disable-parsers --enable-parser=x264,hevc --prefix=$PREFIX
 ```
 
@@ -91,7 +92,42 @@ cd ffmpeg
 	 make
 	 make install
 	```
+
+* Windows (64bit, Visual Studio 15 2017):
+	- obtain our fork of vcpkg package manager
+	```
+	git clone --recursive https://github.com/psteinb/vcpkg
+	cd vcpkg
+	git checkout for_sqeazy
+	.\bootstrap-vcpkg.bat
+	.\vcpkg integrate install
+	.\vcpkg install ffmpeg4sqy:x64-windows-static #this will fail due to libx265 not being found
+	```
+	- go to the downloaded source directory and patch the ffmpeg `configure` script
+	```
+	cd /buildtrees/ffmpeg4sqy/src/ffmpeg-3.0.9
+	```
+	- it should read:
+	```
+ enabled libx265           && require_pkg_config x265 x265.h x265_api_get &&
+                             { check_cpp_condition x265.h "X265_BUILD >= 68" ||
+                               die "ERROR: libx265 version must be >= 68."; }
+```
+	 - change it to 
+```
+enabled libx265           && { use_pkg_config x265 x265.h x265_api_get ||
+                               { require libx265 x265.h x265_version_str -lx265 &&
+                                 warn "using libx265 without pkg-config"; } } && 
+                            { check_cpp_condition x265.h "X265_BUILD >= 68" ||
+                               die "ERROR: libx265 version must be >= 68."; }
+```
+	- run the build again from the vcpkg root directory
+	```
+	.\vcpkg install ffmpeg4sqy:x64-windows-static
+	```
+	this may fail during the post-build validation, but the installation was successfull
 	
+
 ### HDF5
 
 - obtain the source from [here](https://support.hdfgroup.org/downloads/)
@@ -152,6 +188,26 @@ mkdir build
 cd build 
 cmake -DBUILD_SHARED_LIBS=OFF -DPOSITION_INDEPDENT_CODE=ON ..
 ```
+
+### tiff
+
+Obtain the source from [here](http://www.simplesystems.org/libtiff/).
+```
+unzip tiff-4.0.8.zip
+cd tiff-4.0.8
+mkdir mybuild
+cd mybuild
+cmake -DCMAKE_INSTALL_PREFIX=<prefix> -A x64 -DBUILD_SHARED_LIBS=OFF ..
+cmake <the usual>
+```
+
+- on Windows: 
+  find the `add_library(tiff ...)` call in `libtiff/CMakeLists.txt`, add the following line
+  ```
+  if(NOT ${BUILD_SHARED_LIBS} AND WIN32)
+	target_compile_options(tiff PUBLIC "/MT")
+  endif()
+  ```
 
 ## Build 
 
